@@ -18,6 +18,7 @@ class Category(Base):
         UUID(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
+        index=True,
     )
     parent_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
@@ -49,6 +50,7 @@ class Nomenclature(Base):
         UUID(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
+        index=True,
     )
     category_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
@@ -56,7 +58,7 @@ class Nomenclature(Base):
         nullable=False,
         index=True,
     )
-    name: Mapped[str] = mapped_column(nullable=False)
+    name: Mapped[str] = mapped_column(nullable=False, index=True)
     quantity: Mapped[Decimal] = mapped_column(
         Numeric(18, 4),
         nullable=False,
@@ -83,8 +85,9 @@ class Customer(Base):
         UUID(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
+        index=True,
     )
-    name: Mapped[str] = mapped_column(nullable=False)
+    name: Mapped[str] = mapped_column(nullable=False, index=True)
     address: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     orders: Mapped[list[Order]] = relationship(
@@ -100,6 +103,7 @@ class Order(Base):
         UUID(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
+        index=True,
     )
     customer_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
@@ -111,6 +115,7 @@ class Order(Base):
         DateTime(timezone=True),
         nullable=False,
         server_default=text("now()"),
+        index=True,
     )
 
     customer: Mapped[Customer] = relationship(
@@ -132,6 +137,7 @@ class OrderLine(Base):
         UUID(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
+        index=True,
     )
     order_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
