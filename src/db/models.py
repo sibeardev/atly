@@ -140,7 +140,7 @@ class OrderLine(Base):
         index=True,
     )
     quantity: Mapped[int] = mapped_column(nullable=False)
-    price: Mapped[Decimal] = mapped_column(
+    amount: Mapped[Decimal] = mapped_column(
         Numeric(18, 4),
         nullable=False,
     )
