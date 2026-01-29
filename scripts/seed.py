@@ -1,4 +1,5 @@
 import asyncio
+import datetime
 import json
 import uuid
 from decimal import Decimal
@@ -67,22 +68,26 @@ async def load_seed_data() -> None:
         # 4. Заказы и позиции
         for order_data in data["orders"]:
             customer_name = order_data["customer"]
+            created_at = datetime.datetime.strptime(
+                order_data["created_at"], "%Y-%m-%d %H:%M:%S"
+            ).replace(tzinfo=datetime.UTC)
             customer_id = name_to_customer[customer_name].id
-            order = Order(customer_id=customer_id)
+            order = Order(
+                customer_id=customer_id,
+                created_at=created_at,
+            )
             session.add(order)
             await session.flush()
-
             for line in order_data["lines"]:
                 nom = name_to_nomenclature[line["nomenclature"]]
-                session.add(
-                    OrderLine(
-                        order_id=order.id,
-                        nomenclature_id=nom.id,
-                        quantity=int(line["quantity"]),
-                        amount=Decimal(str(line["amount"])),
-                    )
+                order_line = OrderLine(
+                    order_id=order.id,
+                    nomenclature_id=nom.id,
+                    quantity=int(line["quantity"]),
+                    amount=Decimal(str(line["amount"])),
                 )
-
+                session.add(order_line)
+                await session.flush()
         await session.commit()
         print("Тестовые данные успешно загружены.")
 

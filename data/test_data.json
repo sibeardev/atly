@@ -34,6 +34,12 @@
       "name": "Телевизор",
       "quantity": "100",
       "price": "35000.00"
+    },
+    {
+      "category": "Бытовая техника/Телевизоры",
+      "name": "Телевизор 2",
+      "quantity": "100",
+      "price": "45000.00"
     }
   ],
   "customers": [
@@ -44,6 +50,14 @@
     {
       "name": "Иванов",
       "address": "г. Санкт-Петербург, Невский пр., д. 10"
+    },  
+    {
+      "name": "Петров",
+      "address": "г. Москва, ул. Примерная, д. 2"
+    },
+    {
+      "name": "Сидоров",
+      "address": "г. Москва, ул. Примерная, д. 3"
     }
   ],
   "orders": [
@@ -52,14 +66,34 @@
       "lines": [
         { "nomenclature": "MacBook", "quantity": 2, "amount": "259999.8" },
         { "nomenclature": "Холодильник 2", "quantity": 1, "amount": "25000.00" }
-      ]
+      ],
+      "created_at": "2025-12-01 12:00:00"
     },
     {
       "customer": "Иванов",
       "lines": [
         { "nomenclature": "Холодильник 1", "quantity": 3, "amount": "45001.5" },
         { "nomenclature": "Телевизор", "quantity": 2, "amount": "70000.00" }
-      ]
+      ],
+      "created_at": "2026-01-01 12:00:00"
+    },
+    {
+      "customer": "Петров",
+      "lines": [
+        { "nomenclature": "MacBook", "quantity": 1, "amount": "129999.99" },
+        { "nomenclature": "Холодильник 2", "quantity": 1, "amount": "25000.00" },
+        { "nomenclature": "Телевизор", "quantity": 1, "amount": "35000.00" }
+      ],
+      "created_at": "2026-01-01 12:00:00"
+    },
+    {
+      "customer": "Сидоров",
+      "lines": [
+        { "nomenclature": "MacBook", "quantity": 1, "amount": "129999.99" },
+        { "nomenclature": "Телевизор", "quantity": 1, "amount": "35000.00" },
+        { "nomenclature": "Холодильник 1", "quantity": 1, "amount": "15000.50" }
+      ],
+      "created_at": "2025-12-01 12:00:00"
     }
   ]
 }
