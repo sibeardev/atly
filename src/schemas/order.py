@@ -14,6 +14,9 @@ class OrderLineResponse(BaseModel):
     order_id: uuid.UUID
     nomenclature_id: uuid.UUID
     quantity: int
-    amount: Decimal
-
-    model_config = {"from_attributes": True}
+    amount: Decimal = Field(
+        ...,
+        ge=Decimal("0.00"),
+        description="Сумма заказа",
+        examples=[Decimal("129999.99")],
+    )
