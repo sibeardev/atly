@@ -46,7 +46,7 @@ async def load_seed_data() -> None:
             nom = Nomenclature(
                 category_id=cat_id,
                 name=item["name"],
-                quantity=Decimal(str(item["quantity"])),
+                quantity=item["quantity"],
                 price=Decimal(str(item["price"])),
             )
             session.add(nom)

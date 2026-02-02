@@ -2,7 +2,7 @@ import datetime
 import uuid
 from decimal import Decimal
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, Text, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, Text, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -45,6 +45,9 @@ class Category(Base):
 
 class Nomenclature(Base):
     __tablename__ = "nomenclature"
+    __table_args__ = (
+        CheckConstraint("quantity >= 0", name="nomenclature_quantity_non_negative"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
@@ -59,10 +62,7 @@ class Nomenclature(Base):
         index=True,
     )
     name: Mapped[str] = mapped_column(nullable=False, index=True)
-    quantity: Mapped[Decimal] = mapped_column(
-        Numeric(18, 4),
-        nullable=False,
-    )
+    quantity: Mapped[int] = mapped_column(nullable=False)
     price: Mapped[Decimal] = mapped_column(
         Numeric(18, 4),
         nullable=False,
