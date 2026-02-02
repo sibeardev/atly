@@ -64,7 +64,7 @@ class Nomenclature(Base):
     name: Mapped[str] = mapped_column(nullable=False, index=True)
     quantity: Mapped[int] = mapped_column(nullable=False)
     price: Mapped[Decimal] = mapped_column(
-        Numeric(18, 4),
+        Numeric[Decimal](18, 2),
         nullable=False,
     )
 
@@ -153,7 +153,7 @@ class OrderLine(Base):
     )
     quantity: Mapped[int] = mapped_column(nullable=False)
     amount: Mapped[Decimal] = mapped_column(
-        Numeric(18, 4),
+        Numeric[Decimal](18, 2),
         nullable=False,
     )
 
